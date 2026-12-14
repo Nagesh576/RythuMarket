@@ -1,0 +1,26 @@
+{
+  "name": "rythumarket",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RythuMarket — Empowering Farmers. Connecting Buyers. Eliminating Middlemen.",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev:web": "pnpm --filter @rythumarket/web dev",
+    "dev:mobile": "pnpm --filter @rythumarket/mobile start",
+    "build:web": "pnpm --filter @rythumarket/web build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  },
+  "pnpm": {
+    "overrides": {
+      "@types/react": "^19.0.10"
+    }
+  }
+}

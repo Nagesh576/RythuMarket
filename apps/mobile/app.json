@@ -1,0 +1,61 @@
+{
+  "expo": {
+    "name": "RythuMarket",
+    "slug": "rythumarket",
+    "owner": "nagesh8790",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "rythumarket",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "backgroundColor": "#166534",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "in.rythumarket.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Capture fresh farm product photos directly from your camera.",
+        "NSPhotoLibraryUsageDescription": "Upload agricultural product photos and verification documents.",
+        "NSLocationWhenInUseUsageDescription": "Detect your Telangana district and enable delivery navigation."
+      }
+    },
+    "android": {
+      "package": "in.rythumarket.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#166534"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.POST_NOTIFICATIONS"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-notifications",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow RythuMarket to detect your Telangana district and assist with deliveries."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow RythuMarket to upload fresh produce images."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "41ae5b20-3f9d-4629-a763-6afae5562819"
+      }
+    }
+  }
+}
