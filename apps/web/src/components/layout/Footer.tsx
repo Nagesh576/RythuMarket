@@ -13,7 +13,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
-            <RythuLogo />
+            <RythuLogo inverted />
             <p className="text-sm leading-relaxed text-forest-soft/85">
               {t.brand.tagline} Connecting farmers across all 33 districts of Telangana directly with families, retailers, restaurants, and bulk buyers.
             </p>
@@ -57,7 +57,7 @@ export function Footer() {
               Support & Mobile App
             </h3>
             <div className="space-y-2 text-sm text-forest-soft/85">
-              <p className="flex items-center gap-2"><Mail className="h-4 w-4 text-forest-light" /> support@rythumarket.in</p>
+              <p className="flex items-center gap-2"><Mail className="h-4 w-4 text-forest-light" /> rythumarket07@gmail.com</p>
               <p className="flex items-center gap-2"><Phone className="h-4 w-4 text-forest-light" /> Telangana Farmer Helpline</p>
               <p className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-forest-light" /> Verified Razorpay & Supabase RLS</p>
             </div>

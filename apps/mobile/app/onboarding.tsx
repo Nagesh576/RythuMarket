@@ -59,21 +59,28 @@ export default function OnboardingScreen() {
       </View>
 
       <View style={styles.footer}>
-        {step < SLIDES.length - 1 ? (
-          <Pressable onPress={() => setStep((s) => s + 1)} style={styles.primaryBtn}>
-            <Text style={styles.primaryText}>Next</Text>
-          </Pressable>
-        ) : (
-          <Pressable
-            onPress={() => router.replace('/(auth)/login')}
-            style={styles.primaryBtn}
-          >
-            <Text style={styles.primaryText}>Get Started</Text>
-          </Pressable>
-        )}
-        <Pressable onPress={() => router.replace('/(buyer)/home')} style={styles.secondaryBtn}>
-          <Text style={styles.secondaryText}>Browse Marketplace as Guest</Text>
+        <Pressable
+          onPress={() => router.replace('/(auth)/login')}
+          style={styles.primaryBtn}
+        >
+          <Text style={styles.primaryText}>Sign In</Text>
         </Pressable>
+        <Pressable
+          onPress={() => router.replace('/(auth)/register')}
+          style={styles.registerBtn}
+        >
+          <Text style={styles.registerText}>Create New Account</Text>
+        </Pressable>
+        <View style={styles.bottomRow}>
+          {step < SLIDES.length - 1 && (
+            <Pressable onPress={() => setStep((s) => s + 1)} style={styles.secondaryBtn}>
+              <Text style={styles.secondaryText}>Next Slide →</Text>
+            </Pressable>
+          )}
+          <Pressable onPress={() => router.replace('/(buyer)/home')} style={styles.secondaryBtn}>
+            <Text style={styles.secondaryText}>Browse as Guest</Text>
+          </Pressable>
+        </View>
       </View>
     </SafeAreaView>
   );
@@ -96,6 +103,9 @@ const styles = StyleSheet.create({
   footer: { gap: 12 },
   primaryBtn: { backgroundColor: RYTHU_THEME.colors.harvest, paddingVertical: 16, borderRadius: 16, alignItems: 'center' },
   primaryText: { color: RYTHU_THEME.colors.primaryDark, fontWeight: '800', fontSize: 16 },
-  secondaryBtn: { paddingVertical: 12, alignItems: 'center' },
+  registerBtn: { backgroundColor: '#FFFFFF', paddingVertical: 14, borderRadius: 16, alignItems: 'center' },
+  registerText: { color: RYTHU_THEME.colors.primaryDark, fontWeight: '800', fontSize: 15 },
+  bottomRow: { flexDirection: 'row', justifyContent: 'space-around' },
+  secondaryBtn: { paddingVertical: 10, paddingHorizontal: 12, alignItems: 'center' },
   secondaryText: { color: '#DCFCE7', fontWeight: '600', fontSize: 14 },
 });

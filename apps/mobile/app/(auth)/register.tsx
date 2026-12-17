@@ -99,12 +99,14 @@ export default function MobileRegisterScreen() {
 
           <TextInput
             placeholder="Full Name"
+            placeholderTextColor="#6B7280"
             value={fullName}
             onChangeText={setFullName}
             style={styles.input}
           />
           <TextInput
             placeholder="10-digit Mobile Number"
+            placeholderTextColor="#6B7280"
             keyboardType="phone-pad"
             value={phone}
             onChangeText={setPhone}
@@ -113,6 +115,7 @@ export default function MobileRegisterScreen() {
           {role === 'farmer' && (
             <TextInput
               placeholder="Farm Name (e.g., Sri Rama Organic Farm)"
+              placeholderTextColor="#6B7280"
               value={farmName}
               onChangeText={setFarmName}
               style={styles.input}
@@ -120,6 +123,7 @@ export default function MobileRegisterScreen() {
           )}
           <TextInput
             placeholder="Email address"
+            placeholderTextColor="#6B7280"
             autoCapitalize="none"
             keyboardType="email-address"
             value={email}
@@ -128,6 +132,7 @@ export default function MobileRegisterScreen() {
           />
           <TextInput
             placeholder="Password (min 8 chars, 1 uppercase, 1 number)"
+            placeholderTextColor="#6B7280"
             secureTextEntry
             value={password}
             onChangeText={setPassword}
@@ -164,7 +169,7 @@ const styles = StyleSheet.create({
   roleLabel: { fontSize: 12, fontWeight: '700', color: RYTHU_THEME.colors.text },
   roleLabelActive: { color: RYTHU_THEME.colors.primaryDark },
   roleTe: { fontSize: 10, color: '#6B7280', marginTop: 2 },
-  input: { borderWidth: 1, borderColor: '#D1D5DB', borderRadius: 12, padding: 13, fontSize: 14, backgroundColor: '#FFFDF5' },
+  input: { borderWidth: 1, borderColor: '#D1D5DB', borderRadius: 12, padding: 13, fontSize: 14, color: '#1F2937', backgroundColor: '#FFFDF5' },
   error: { color: '#DC2626', fontSize: 12, fontWeight: '600' },
   success: { color: RYTHU_THEME.colors.primaryDark, backgroundColor: RYTHU_THEME.colors.primarySoft, padding: 10, borderRadius: 10, fontSize: 12, fontWeight: '600' },
   btn: { backgroundColor: RYTHU_THEME.colors.primary, paddingVertical: 15, borderRadius: 14, alignItems: 'center' },

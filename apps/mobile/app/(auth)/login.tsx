@@ -42,6 +42,7 @@ export default function MobileLoginScreen() {
         )}
         <TextInput
           placeholder="Email address"
+          placeholderTextColor="#6B7280"
           autoCapitalize="none"
           keyboardType="email-address"
           value={email}
@@ -50,6 +51,7 @@ export default function MobileLoginScreen() {
         />
         <TextInput
           placeholder="Password"
+          placeholderTextColor="#6B7280"
           secureTextEntry
           value={password}
           onChangeText={setPassword}
@@ -76,7 +78,7 @@ const styles = StyleSheet.create({
   title: { fontSize: 22, fontWeight: '800', color: RYTHU_THEME.colors.primaryDark },
   sub: { fontSize: 13, color: RYTHU_THEME.colors.textMuted },
   warn: { fontSize: 12, color: '#B45309', backgroundColor: '#FEF3C7', padding: 10, borderRadius: 10 },
-  input: { borderWidth: 1, borderColor: '#D1D5DB', borderRadius: 12, padding: 13, fontSize: 14, backgroundColor: '#FFFDF5' },
+  input: { borderWidth: 1, borderColor: '#D1D5DB', borderRadius: 12, padding: 13, fontSize: 14, color: '#1F2937', backgroundColor: '#FFFDF5' },
   error: { color: '#DC2626', fontSize: 12, fontWeight: '600' },
   btn: { backgroundColor: RYTHU_THEME.colors.primary, paddingVertical: 15, borderRadius: 14, alignItems: 'center' },
   btnText: { color: '#FFF', fontWeight: '700', fontSize: 15 },

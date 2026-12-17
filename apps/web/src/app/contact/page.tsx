@@ -31,20 +31,43 @@ export default function ContactPage() {
       return;
     }
 
-    const { error: dbErr } = await supabase.from('support_tickets').insert({
-      user_id: user.id,
-      subject: parsed.data.subject,
-      category: parsed.data.category,
-      description: parsed.data.description,
-    });
+    const { data: created, error: dbErr } = await supabase
+      .from('support_tickets')
+      .insert({
+        user_id: user.id,
+        subject: parsed.data.subject,
+        category: parsed.data.category,
+        description: parsed.data.description,
+      })
+      .select('id')
+      .single();
 
     if (dbErr) {
       setError(dbErr.message);
       return;
     }
+
+    // Trigger email notification with user details to rythumarket07@gmail.com
+    const { data: fnData } = await supabase.functions.invoke('notify-support-ticket', {
+      body: {
+        ticket_id: created?.id,
+        subject: parsed.data.subject,
+        category: parsed.data.category,
+        description: parsed.data.description,
+      },
+    });
+
     setSubject('');
     setDescription('');
-    setStatus('Support ticket submitted! Our Telangana support team will respond shortly.');
+    if (fnData?.sent) {
+      setStatus(
+        'Support ticket saved and email notification delivered to rythumarket07@gmail.com!'
+      );
+    } else {
+      setStatus(
+        'Support ticket saved in Supabase. To deliver emails to rythumarket07@gmail.com, add RESEND_API_KEY in Supabase Edge Function secrets.'
+      );
+    }
   };
 
   return (
@@ -61,7 +84,7 @@ export default function ContactPage() {
           <div className="rounded-2xl border border-forest/15 bg-white p-5 shadow-sm dark:bg-[#102117]">
             <Mail className="h-5 w-5 text-forest" />
             <h2 className="mt-2 font-heading font-bold">Support Email</h2>
-            <p className="text-sm text-ink/70">support@rythumarket.in</p>
+            <p className="text-sm text-ink/70">rythumarket07@gmail.com</p>
           </div>
           <div className="rounded-2xl border border-forest/15 bg-white p-5 shadow-sm dark:bg-[#102117]">
             <MapPin className="h-5 w-5 text-forest" />
