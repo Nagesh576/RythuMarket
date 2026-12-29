@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { AppProviders } from '@/components/providers/AppProviders';
+import { LiveCmsBridge } from '@/components/cms/LiveCmsBridge';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="flex min-h-screen flex-col font-sans antialiased">
         <AppProviders>
+          <LiveCmsBridge />
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />

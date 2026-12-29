@@ -1,0 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #FFFDF5;
+    color: #111827;
+  }
+  .dark body {
+    background-color: #09130d;
+    color: #f3f7f4;
+  }
+}

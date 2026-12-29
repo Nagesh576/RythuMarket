@@ -5,6 +5,9 @@ node_modules/
 # Next.js
 apps/web/.next/
 apps/web/out/
+apps/admin/.next/
+apps/admin/out/
+.vercel/
 
 # Expo / React Native
 apps/mobile/.expo/
@@ -32,6 +35,8 @@ build/
 .env.production.local
 apps/web/.env
 apps/web/.env.local
+apps/admin/.env
+apps/admin/.env.local
 apps/mobile/.env
 apps/mobile/.env.local
 supabase/.env
